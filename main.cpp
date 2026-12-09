@@ -8,7 +8,6 @@ using namespace std;
 
 
 
-
 //Base class 
 class charger 
 {
@@ -30,8 +29,8 @@ class charger
 
     void print_bill(string vechile_id, string charger_type,int energy_consumed,int cost,int time)
     {
-        ofstream file("Vehicle_charging_bill .txt ");
-                file << "--------------------------------------" << endl;
+        ofstream file("Vehicle_charging_bill .txt ", ios::app);
+                file << "\n--------------------------------------" << endl;
                 file << "        GO EV CHARGING STATION" << endl;
                 file << "--------------------------------------" << endl;
                 file << "Vehicle ID                    : " <<vechile_id<< endl;
@@ -52,12 +51,12 @@ class slow : public charger
 {
     public:
     
+        int idle_fee = 3;
+        int rate_phr = 4;
         void amount()override
         {
-            cout<<"\nEnter Vehicle ID                 : ";
+            cout<<"\nEnter Vehicle ID                   : ";
             cin>>vechile_id;
-        	int idle_fee = 3;
-            int rate_phr = 4;
             cout<<"Charging Type                      : Slow"<<endl;
             cout<<"Enter Total Energy Consumed(kw/hr) : ";
         	cin>>energy_consumed;
@@ -71,10 +70,11 @@ class slow : public charger
             cout<<"\nTOTAL BILL :- "<<endl;
             cout<<"Vechile ID                    : "<<vechile_id<<endl;
             cout<<"Charging Type                 : "<<charger_type<<endl;
+            cout<<"Rate kw/hr                    : "<<rate_phr<<" Rs"<<endl;
             cout<<"Total Energy Consumed(kw/hr)  : "<<energy_consumed<<endl;
             cout<<"Total time taken(in minutes)  : "<<time<<endl;
             cout<<"Total Amount(in rupees)       : "<<cost<<endl;
-            cout<<"Select (1) to print bill:  "<<endl;
+            cout<<"Select (1) to print bill:  ";
             cin>>pin;
             if(pin == 1){
                 print_bill(vechile_id,charger_type,energy_consumed,cost,time);
@@ -92,10 +92,10 @@ class fast : public charger
 {
     public:
         int energy_consumed, cost,time,pin;
+        int rate_phr = 8;
         void amount() override
         {
         	int idle_fee = 3;
-            int rate_phr = 8;
             cout<<"\nEnter Vehicle ID                   : ";
             cin>>vechile_id;
             cout<<"Charging Type                      : Fast"<<endl;
@@ -111,10 +111,11 @@ class fast : public charger
             cout<<"\nTOTAL BILL :- "<<endl;
             cout<<"Vechile ID                    : "<<vechile_id<<endl;
             cout<<"Charging Type                 : "<<charger_type<<endl;
+            cout<<"Rate kw/hr                    : "<<rate_phr<<" Rs"<<endl;
             cout<<"Total Energy Consumed(kw/hr)  : "<<energy_consumed<<endl;
             cout<<"Total time taken(in minutes)  : "<<time<<endl;
             cout<<"Total Amount(in rupees)       : "<<cost<<endl;
-            cout<<"Select (1) to print bill:  "<<endl;
+            cout<<"Select (1) to print bill:  ";
             cin>>pin;
             if(pin == 1){
                 print_bill(vechile_id,charger_type,energy_consumed,cost,time);
@@ -132,30 +133,31 @@ class fast : public charger
 class super : public charger
 {
     public:
-        int energy_consumed, cost,time,pin;
+    int energy_consumed, cost,time,pin;
+    int rate_phr = 12;
         void amount() override
         {
         	int idle_fee = 3;
-            int rate_phr = 12;
-            cout<<"\nEnter Vehicle ID          : ";
+            cout<<"\nEnter Vehicle ID                  : ";
             cin>>vechile_id;            
-            cout<<"Charging Type               : Super Fast"<<endl;
+            cout<<"Charging Type                     : Super Fast"<<endl;
             cout<<"Enter Total Energy Consumed(kw/hr): ";
         	cin>>energy_consumed;
-        	cout<<"Enter total time(minutes)   : ";
+        	cout<<"Enter total time(minutes)         : ";
         	cin>>time;
         	cost = energy_consumed * rate_phr + idle_fee * time;
-        	cout<<"Total Amount(in Rs)         : "<<cost<<" Rs."<<endl;
+        	cout<<"Total Amount(in Rs)                : "<<cost<<" Rs."<<endl;
     	}
 
         void show_details(string charger_type){
             cout<<"\nTOTAL BILL :- "<<endl;
             cout<<"Vechile ID                    : "<<vechile_id<<endl;
             cout<<"Charging Type                 : "<<charger_type<<endl;
-            cout<<"Total Energy Consumed(kw/hr)   : "<<energy_consumed<<endl;
+            cout<<"Rate kw/hr                    : "<<rate_phr<<" Rs"<<endl;
+            cout<<"Total Energy Consumed(kw/hr)  : "<<energy_consumed<<endl;
             cout<<"Total time taken(in minutes)  : "<<time<<endl;
             cout<<"Total Amount(in rupees)       : "<<cost<<endl;
-            cout<<"Select (1) to print bill:  "<<endl;
+            cout<<"Select (1) to print bill:  ";
             cin>>pin;
             if(pin == 1){
                 print_bill(vechile_id,charger_type,energy_consumed,cost,time);
@@ -172,7 +174,7 @@ class info
 {
     public:
     int  charger_type ;
-    string slw = "SLOW",fst = "FAST",supr = "SUPER";
+    string slw = "SLOW",fst = "FAST",supr = "SUPER FAST";
     void welcome()
     {
         while(charger_type != 4){
@@ -219,8 +221,10 @@ class info
 };
 
 
+
 int main()
 {
     info i1;
     i1.welcome();
 }
+// two things correction i- allignment, ii-same bill mai change ho rha h

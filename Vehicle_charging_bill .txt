@@ -1,0 +1,45 @@
+
+--------------------------------------
+        GO EV CHARGING STATION
+--------------------------------------
+Vehicle ID                    : 3360
+Charging Type                 : SLOW
+Total Energy Consumed(kwhr)   : 20
+Total time taken(in minutes)  : 5 min
+Total Amount(in rupees)       : 95 Rs.
+
+--------------------------------------
+        GO EV CHARGING STATION
+--------------------------------------
+Vehicle ID                    : 2937
+Charging Type                 : FAST
+Total Energy Consumed(kwhr)   : 25
+Total time taken(in minutes)  : 10 min
+Total Amount(in rupees)       : 230 Rs.
+
+--------------------------------------
+        GO EV CHARGING STATION
+--------------------------------------
+Vehicle ID                    : 1947
+Charging Type                 : SUPER FAST
+Total Energy Consumed(kwhr)   : 30
+Total time taken(in minutes)  : 25 min
+Total Amount(in rupees)       : 435 Rs.
+
+--------------------------------------
+        GO EV CHARGING STATION
+--------------------------------------
+Vehicle ID                    : 8055
+Charging Type                 : SUPER FAST
+Total Energy Consumed(kwhr)   : 40
+Total time taken(in minutes)  : 20 min
+Total Amount(in rupees)       : 540 Rs.
+
+--------------------------------------
+        GO EV CHARGING STATION
+--------------------------------------
+Vehicle ID                    : 3786
+Charging Type                 : FAST
+Total Energy Consumed(kwhr)   : 120
+Total time taken(in minutes)  : 10 min
+Total Amount(in rupees)       : 990 Rs.
